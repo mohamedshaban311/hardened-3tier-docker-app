@@ -37,6 +37,16 @@ jobs:
        with:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+     - name: Extract Docker metadata
+       id: meta
+       uses: docker/metadata-action@v5
+       with:
+        images: ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service }}
+        tags: |
+          type=sha,prefix=sha-
+          type=semver,pattern={{version}}
+          type=raw,value=latest,enable={{is_default_branch}}
         
      - name: Build Docker image localy
        uses: docker/build-push-action@v6
@@ -44,7 +54,8 @@ jobs:
         context: ${{ matrix.path }}
         load: true
         push: false
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service }}:latest  
+        tags: ${{ steps.meta.outputs.tags }}
+        labels: ${{ steps.meta.outputs.labels }}  
         cache-from: type=gha,scope=${{ matrix.service }}
         cache-to: type=gha,mode=max,scope=${{ matrix.service }}
 
@@ -58,4 +69,4 @@ jobs:
          severity: CRITICAL,HIGH
 
      - name: Push image to Docker Hub
-       run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service }}:latest
+       run: docker push --all-tags ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service }}
