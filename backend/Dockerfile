@@ -10,6 +10,7 @@ RUN npm install --omit=dev && npm cache clean --force
 
 # Runtime stage: clean and hardened image
 FROM node:20-alpine
+RUN apk update && apk upgrade --no-cache
 WORKDIR /app
 
 # Point npm cache to /tmp so it works with a read-only root filesystem
