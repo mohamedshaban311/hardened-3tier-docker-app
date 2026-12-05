@@ -1,5 +1,5 @@
-# 3-Tier Dockerized App (Hardened Setup)
-
+<img width="1833" height="542" alt="image" src="https://github.com/user-attachments/assets/119efed3-47e8-4cc7-a84d-d4ab8efd4b52" /># 3-Tier Dockerized App (Hardened Setup)
+[![CI/CD Pipeline](https://github.com/mohamedshaban311/hardened-3tier-docker-app/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/mohamedshaban311/hardened-3tier-docker-app/actions/workflows/ci-cd.yml)
 A simple 3-tier web application (Nginx, Node.js, PostgreSQL) containerized with Docker. I built this project to move beyond basic "it works on my machine" setups and practice real-world container security, network isolation, and image optimization.
 
 ## How It's Wired Together
